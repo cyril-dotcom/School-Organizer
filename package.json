@@ -1,0 +1,10 @@
+{
+  "name": "school-organizer",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx serve app/src/main/assets"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}
