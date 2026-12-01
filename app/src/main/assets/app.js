@@ -10,7 +10,7 @@ const STATE_KEY = 'currentAppState';
 
 // Initial state model
 let appData = {
-  userName: '',
+  userName: 'Student',
   groups: [],
   files: [],
   activeItemId: null,
@@ -62,35 +62,11 @@ async function loadData() {
     }
 
     removeSampleFiles();
-    checkAuthStatus();
 
   } catch (e) {
     console.warn('IndexedDB unavailable, falling back to LocalStorage:', e);
     loadLocalStorageFallback();
     removeSampleFiles();
-    checkAuthStatus();
-  }
-}
-
-function checkAuthStatus() {
-  const authScreen = document.getElementById('auth-screen');
-  if (!authScreen) return;
-  if (appData.userName && appData.userName.trim() !== '') {
-    authScreen.classList.remove('active');
-  } else {
-    authScreen.classList.add('active');
-  }
-}
-
-function handleSignIn() {
-  const nameInput = document.getElementById('user-name-input');
-  if (!nameInput) return;
-  const name = nameInput.value.trim();
-  if (name) {
-    appData.userName = name;
-    saveData();
-    const authScreen = document.getElementById('auth-screen');
-    if (authScreen) authScreen.classList.remove('active');
   }
 }
 
