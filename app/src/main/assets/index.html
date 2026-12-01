@@ -7,19 +7,6 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Sign-In Screen Overlay -->
-  <div id="auth-screen" class="auth-overlay active">
-    <div class="auth-card">
-      <div class="auth-icon">📚</div>
-      <h2>Welcome to School Hub</h2>
-      <p>Enter your name to access your persistent student workspace</p>
-      <form id="auth-form" onsubmit="event.preventDefault(); handleSignIn();">
-        <input type="text" id="user-name-input" placeholder="Enter your name..." required autofocus autocomplete="off" />
-        <button type="submit" class="btn btn-primary btn-auth">Sign In & Open Workspace</button>
-      </form>
-    </div>
-  </div>
-
   <div class="app-container">
 
     <!-- Left Sidebar Column: Organization Tree -->
