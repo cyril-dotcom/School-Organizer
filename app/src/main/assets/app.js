@@ -10,6 +10,7 @@ const STATE_KEY = 'currentAppState';
 
 // Initial state model
 let appData = {
+  userName: '',
   groups: [],
   files: [],
   activeItemId: null,
