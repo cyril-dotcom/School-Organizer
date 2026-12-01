@@ -376,6 +376,13 @@ body {
   padding: 40px;
 }
 
+.empty-call-notice {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
 /* Note Editor Viewer & Rich Formatting Toolbar */
 .note-editor-wrapper {
   width: 100%;
