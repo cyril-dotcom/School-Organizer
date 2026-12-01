@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Organizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Left Sidebar Column: Organization Tree -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">📚</div>
+          <span class="brand-name">School Hub</span>
+        </div>
+        <button id="btn-add-top-group" class="btn btn-primary btn-icon" title="Add Subject / Group">
+          <span>+ Group</span>
+        </button>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search subjects, notes, files..." />
+      </div>
+
+      <!-- Hierarchical Folder & File Tree Container -->
+      <div class="tree-viewport">
+        <div id="tree-container" class="tree-list"></div>
+      </div>
+
+      <!-- Storage Info Footer -->
+      <div class="sidebar-footer">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="storage-status-text">IndexedDB Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Middle Column: Main File Viewer Workspace -->
+    <main class="main-workspace">
+
+      <!-- Top Tab Bar for Multi-File Navigation -->
+      <div class="tabs-bar" id="tabs-bar">
+        <div class="tabs-container" id="tabs-container"></div>
+      </div>
+
+      <!-- File Path Breadcrumb & Action Bar -->
+      <header class="workspace-header">
+        <div class="breadcrumb" id="breadcrumb-container">
+          <span class="breadcrumb-item breadcrumb-root">School Hub</span>
+        </div>
+
+        <div class="header-actions" id="workspace-actions" style="display: none;">
+          <button id="btn-edit-note" class="btn btn-secondary">✏️ Edit Note</button>
+          <button id="btn-save-note" class="btn btn-success" style="display: none;">💾 Save Changes</button>
+          <button id="btn-download-file" class="btn btn-secondary">⬇️ Download</button>
+          <button id="btn-delete-active-item" class="btn btn-danger">🗑️ Delete</button>
+        </div>
+      </header>
+
+      <!-- Main Viewer Content Container -->
+      <section class="viewer-container" id="viewer-container">
+
+        <!-- Clean Blank Area (When no file is selected) -->
+        <div id="view-empty" class="view-state active"></div>
+
+        <!-- Dynamic Tab View Panes Container -->
+        <div id="tab-panes-host" style="width: 100%; height: 100%;"></div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Create New Group / Sub-Group -->
+  <div id="modal-group" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-group-title">Create New Group</h3>
+        <button class="modal-close" onclick="closeModal('modal-group')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="group-name-input">Group / Subject Name</label>
+        <input type="text" id="group-name-input" placeholder="e.g. Science, Biology, Algebra II" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-group')">Cancel</button>
+        <button id="btn-confirm-create-group" class="btn btn-primary">Create Group</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create New Text Note -->
+  <div id="modal-note" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>New Study Note</h3>
+        <button class="modal-close" onclick="closeModal('modal-note')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="new-note-title">Note Title</label>
+        <input type="text" id="new-note-title" placeholder="e.g. Chapter 4 Summary, Lecture Notes" />
+        <label for="new-note-content" style="margin-top: 12px; display: block;">Note Content</label>
+        <textarea id="new-note-content" rows="6" placeholder="Type your notes here..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-note')">Cancel</button>
+        <button id="btn-confirm-create-note" class="btn btn-primary">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Upload File -->
+  <div id="modal-upload" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Upload File to Group</h3>
+        <button class="modal-close" onclick="closeModal('modal-upload')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="file-picker-input">Select File from Device</label>
+        <input type="file" id="file-picker-input" />
+        <label for="file-display-name" style="margin-top: 12px; display: block;">Display Name in Tree</label>
+        <input type="text" id="file-display-name" placeholder="Custom file title..." />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-upload')">Cancel</button>
+        <button id="btn-confirm-upload-file" class="btn btn-primary">Upload File</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
