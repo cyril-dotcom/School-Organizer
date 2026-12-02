@@ -3,6 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drive Log Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">🚗</div>
+        <span class="brand-name">Drive Log Calculator</span>
+      </div>
+      <div class="header-stats">
+        <div class="stat-badge">
+          <span>Total Trips: <strong id="stat-total-trips">0</strong></span>
+        </div>
+        <div class="stat-badge">
+          <span>Total Distance: <strong id="stat-total-distance">0.0 mi</strong></span>
+        </div>
+        <div class="stat-badge">
+          <span>Total Hours: <strong id="stat-total-hours">0.0 hrs</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="calculator-workspace">
+      <!-- Left Column: Add Trip Form -->
+      <section class="card form-card">
+        <h2>Add New Drive Entry</h2>
+        <form id="trip-form">
+          <div class="form-group">
+            <label for="trip-date">Date</label>
+            <input type="date" id="trip-date" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="start-odometer">Start Odometer (mi)</label>
+              <input type="number" id="start-odometer" step="0.1" placeholder="e.g. 12450.5" />
+            </div>
+            <div class="form-group">
+              <label for="end-odometer">End Odometer (mi)</label>
+              <input type="number" id="end-odometer" step="0.1" placeholder="e.g. 12510.0" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="trip-distance">Or Distance Directly (mi)</label>
+            <input type="number" id="trip-distance" step="0.1" placeholder="e.g. 59.5" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="start-time">Start Time</label>
+              <input type="time" id="start-time" />
+            </div>
+            <div class="form-group">
+              <label for="end-time">End Time</label>
+              <input type="time" id="end-time" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="trip-duration">Or Duration (Hours)</label>
+            <input type="number" id="trip-duration" step="0.25" placeholder="e.g. 1.5" />
+          </div>
+
+          <div class="form-group">
+            <label for="trip-purpose">Purpose / Destination</label>
+            <input type="text" id="trip-purpose" placeholder="e.g. Client visit, School commute, Grocery" required />
+          </div>
+
+          <div class="form-group">
+            <label for="trip-category">Category</label>
+            <select id="trip-category">
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+              <option value="Practice">Practice / Student</option>
+              <option value="Medical">Medical</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Drive Entry</button>
+            <button type="button" id="btn-clear-form" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Trip Log Table & Export -->
+      <section class="card log-card">
+        <div class="log-header">
+          <h2>Recorded Drives</h2>
+          <div class="log-actions">
+            <button id="btn-export-csv" class="btn btn-secondary">📥 Export CSV</button>
+<<<EDIT file="app/src/main/assets/index.html">>>
+<<<<<<< SEARCH
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School Organizer</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -134,6 +232,97 @@
         <button id="btn-confirm-upload-file" class="btn btn-primary">Upload File</button>
       </div>
     </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+=======
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drive Log Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">🚗</span>
+        <h1 class="brand-name">Drive Log Calculator</h1>
+      </div>
+      <div class="header-stats">
+        <div class="stat-box">
+          <span class="stat-label">Total Hours</span>
+          <span id="total-hours" class="stat-value">0.0 hrs</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Day Hours</span>
+          <span id="day-hours" class="stat-value">0.0 hrs</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Night Hours</span>
+          <span id="night-hours" class="stat-value">0.0 hrs</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="card add-entry-card">
+        <h2>Add Drive Session</h2>
+        <form id="drive-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="drive-date">Date</label>
+              <input type="date" id="drive-date" required />
+            </div>
+            <div class="form-group">
+              <label for="drive-duration">Duration (Hours)</label>
+              <input type="number" id="drive-duration" step="0.25" min="0.1" placeholder="e.g. 1.5" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="drive-type">Session Type</label>
+              <select id="drive-type">
+                <option value="day">☀️ Day Driving</option>
+                <option value="night">🌙 Night Driving</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="drive-notes">Notes / Route</label>
+              <input type="text" id="drive-notes" placeholder="e.g. Highway practice to school" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Drive Log</button>
+        </form>
+      </section>
+
+      <section class="card log-list-card">
+        <div class="list-header">
+          <h2>Logged Drives</h2>
+          <button id="btn-clear-logs" class="btn btn-danger btn-sm">Clear All</button>
+        </div>
+        <div class="table-responsive">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Hours</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="log-table-body">
+              <!-- Dynamic rows inserted here -->
+            </tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <p>No driving sessions logged yet. Add your first drive above!</p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script src="app.js"></script>
